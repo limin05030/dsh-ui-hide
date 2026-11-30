@@ -1,0 +1,56 @@
+{
+  "name": "dsh-ui-hide",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "lib/index.js",
+  "description": "Hide every DSH interface element with one shortcut, leaving only the wallpaper background. Optional restart persistence and an unlock password.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/limin05030/dsh-ui-hide.git"
+  },
+  "homepage": "https://github.com/limin05030/dsh-ui-hide#readme",
+  "bugs": {
+    "url": "https://github.com/limin05030/dsh-ui-hide/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "wallpaper",
+    "immersive",
+    "hide-ui",
+    "shortcut",
+    "password-lock"
+  ],
+  "license": "MIT",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ]
+    }
+  }
+}

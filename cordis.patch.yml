@@ -1,0 +1,9 @@
+# dsh-ui-hide — DSH bundle patch.
+#
+# One Host row. It serves the durable state (persist flag, last hidden state,
+# unlock password digest) over /dsh-ui-hide/* so the browser half can restore
+# the hidden state across DSH Desktop restarts, where the loopback port and
+# therefore the browser origin changes on every launch.
+- insert:
+    - id: dsh-ui-hide
+      name: 'dsh-ui-hide'

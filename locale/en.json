@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Interface hide",
+    "description": "Press Ctrl+Alt+H (desktop default) to hide every DSH element and leave only the wallpaper background; press it again to restore the interface. The shortcut can be changed in Settings → General → Shortcuts. Settings → Interface hide adds an option to keep the hidden state across restarts and an optional unlock password: when one is set, restoring the interface first asks for it in a centered dialog. The password digest is stored on the Host in ~/.dsh/dsh-ui-hide/state.json; forgetting it can be recovered by deleting that file while DSH is closed."
+  }
+}
