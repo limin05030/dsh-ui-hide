@@ -1,6 +1,6 @@
 {
   "name": "dsh-ui-hide",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "main": "lib/index.js",
   "description": "Hide every DSH interface element with one shortcut, leaving only the wallpaper background. Optional restart persistence and an unlock password.",
