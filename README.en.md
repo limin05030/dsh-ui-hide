@@ -1,6 +1,6 @@
 # dsh-ui-hide
 
-[中文](README.md) · [English](README.en.md)
+[中文](https://github.com/limin05030/dsh-ui-hide/blob/main/README.md) · [English](README.en.md)
 
 Hide every DSH interface element with one shortcut and leave only the background; press the same shortcut again to restore it.
 

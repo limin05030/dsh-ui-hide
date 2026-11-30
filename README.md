@@ -1,6 +1,6 @@
 # dsh-ui-hide
 
-[中文](README.md) · [English](README.en.md)
+[中文](README.md) · [English](https://github.com/limin05030/dsh-ui-hide/blob/main/README.en.md)
 
 一键隐藏 DSH 界面的全部元素，只留下背景，再按一次恢复。
 
