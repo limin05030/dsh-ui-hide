@@ -1,5 +1,7 @@
 # dsh-ui-hide
 
+[中文](README.md) · [English](README.en.md)
+
 一键隐藏 DSH 界面的全部元素，只留下背景，再按一次恢复。
 
 ## 安装
