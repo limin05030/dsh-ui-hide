@@ -5,7 +5,7 @@
 ## 安装
 
 - 应用内：**设置 → 插件**（插件市场）搜索 `dsh-ui-hide` 安装；
-- 命令行：`dsh plugin --profile <profile> add dsh-ui-hide`；
+- 命令行：`dsh plugin --profile web add dsh-ui-hide`（桌面版也可以在 **设置 → 插件** 里搜索安装）；
 - 本地开发：`plugin_manager` 的 `install_bundle` 传本目录绝对路径（安装后是链接，改源码刷新窗口即生效）。
 
 首次启动后到 **设置 → 界面隐藏** 确认快捷键（桌面默认 `Ctrl + Alt + H`）。
@@ -51,3 +51,7 @@
   插件无法移除。隐藏时会把它们连同标题栏底色一起改成透明（视觉上消失，但仍在原位、仍可点击，
   误点右上角可能关窗）；这条依赖桌面端 preload 的探针实现，DSH 改版后可能失效（失效时只是按钮重新可见）。
   要真正移除按钮需要改 DSH 桌面端（Electron 主进程），不属于插件能力范围。
+
+## 收录声明
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
