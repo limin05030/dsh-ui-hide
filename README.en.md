@@ -72,5 +72,3 @@ After the first launch, check the shortcut in **Settings → Interface hide** (d
 
 This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display plugin
 information on that site.
-
-本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
