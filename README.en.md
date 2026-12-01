@@ -26,9 +26,10 @@ After the first launch, check the shortcut in **Settings → Interface hide** (d
   `<body>` is set to `visibility: hidden`, except background layers (fixed position, negative z-index, covering
   the viewport). Layout, scroll offsets, editor contents and React state stay untouched, so the interface comes
   back exactly as it was; approvals, questions and dialogs that arrive while hidden are hidden too and appear
-  normally after restoring. While hidden the whole window is a drag area: press anywhere and drag to move the
-  window (the area steps aside while the password gate is open, so its buttons stay clickable). The gate carries
-  its own colors and is not affected by themes or glass effects.
+  normally after restoring. While hidden the whole window is a drag area by default: press anywhere and drag to
+  move the window (the area steps aside while the password gate is open, so its buttons stay clickable). With
+  “Click to restore” enabled the window body becomes clickable and only the top 40px stays draggable. The gate
+  carries its own colors and is not affected by themes or glass effects.
 - **Stay hidden after restart**: enable it in **Settings → Interface hide**. It keeps the **state you quit in**:
   hidden stays hidden on the next launch, visible starts visible. The host stores the state in
   `~/.dsh/dsh-ui-hide/state.json` (DSH Desktop binds a random loopback port on every launch, so browser storage
@@ -36,14 +37,25 @@ After the first launch, check the shortcut in **Settings → Interface hide** (d
 - **Unlock password**: set or clear it in the same settings page. Once set, the shortcut opens a centered password
   dialog instead of restoring the interface; the host verifies the password with scrypt and the browser only
   learns “set or not”. Five wrong attempts lock entry for 30 seconds with a countdown.
-- **Lockout fallback**: besides the host shortcut, the plugin listens for the keyboard itself while the interface
-  is hidden: pressing `Ctrl + Alt + H` in the hidden state always enters the restore flow (password gate first when
-  one is set). So a broken shortcut service, a cleared command or a rebound key can never leave you stuck in the
-  wallpaper.
+- **Lockout fallback**: while hidden the plugin listens for the keyboard itself and prefers **only the shortcut you
+  configured**; if that combination cannot fire (unbound, flagged as conflicting or reserved, or the shortcut
+  service is not loaded), it falls back to the built-in `Ctrl + Alt + H` on desktop Windows/macOS. Web and Linux
+  have no built-in default, so they temporarily enable click-to-restore instead — never a silent lockout.
 - **Host-verified password**: the password is not compared in the browser; it is sent to the plugin's host half.
   If that half is unavailable (verification endpoint unreachable), the gate says “cannot reach the plugin host”
   and offers a **Show the interface anyway** button — skipping the password is your explicit click, never a silent
   bypass.
+- **Click to restore**: enable it in **Settings → Interface hide**. While hidden, clicking the window restores the
+  interface exactly like the shortcut; only the top 40px stays a drag area, so full-window dragging is available
+  with this switch off.
+- **Any key to restore**: enable it in the same settings page. While hidden, pressing any key restores the
+  interface (modifier-only presses do not count) exactly like the shortcut; when the password gate is open the
+  keys type into it instead of re-triggering.
+- **Idle auto-hide**: enable it in the settings and choose **1–60 minutes** (default 5). After that long without
+  mouse or keyboard activity the interface hides itself; restoring works exactly like the shortcut (password
+  first when one is set). The **Count AI output as activity** switch keeps streaming output from counting as idle
+  time. Auto-hide counts as hidden: with “Stay hidden after restart” on, quitting while auto-hidden keeps it
+  hidden on the next launch.
 - **Forgot the password**: quit DSH, delete `~/.dsh/dsh-ui-hide/state.json`, then start again (the password is
   removed too).
 
