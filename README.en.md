@@ -36,7 +36,8 @@ After the first launch, check the shortcut in **Settings → Interface hide** (d
   is not a dependable place for it).
 - **Unlock password**: set or clear it in the same settings page. Once set, the shortcut opens a centered password
   dialog instead of restoring the interface; the host verifies the password with scrypt and the browser only
-  learns “set or not”. Five wrong attempts lock entry for 30 seconds with a countdown.
+  learns “set or not”. Five wrong attempts lock entry for 30 seconds with a countdown. The prompt closes itself after 30 seconds without keyboard or pointer input,
+  returning to the hidden state.
 - **Lockout fallback**: while hidden the plugin listens for the keyboard itself and prefers **only the shortcut you
   configured**; if that combination cannot fire (unbound, flagged as conflicting or reserved, or the shortcut
   service is not loaded), it falls back to the built-in `Ctrl + Alt + H` on desktop Windows/macOS. Web and Linux
